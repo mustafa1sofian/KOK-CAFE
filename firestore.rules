@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read access for all collections
+    match /{document=**} {
+      allow read: if true;
+    }
+    
+    // Admin write access (protected by admin authentication in the app)
+    match /categories/{categoryId} {
+      allow write: if true;
+    }
+    
+    match /subcategories/{subcategoryId} {
+      allow write: if true;
+    }
+    
+    match /menuItems/{menuItemId} {
+      allow write: if true;
+    }
+    
+    match /offers/{offerId} {
+      allow write: if true;
+    }
+    
+    match /events/{eventId} {
+      allow write: if true;
+    }
+    
+    match /galleryImages/{imageId} {
+      allow write: if true;
+    }
+    
+    match /contactInfo/{contactId} {
+      allow write: if true;
+    }
+    
+    match /workingHours/{hourId} {
+      allow write: if true;
+    }
+    
+    match /siteSettings/{settingId} {
+      allow write: if true;
+    }
+    
+    match /reservations/{reservationId} {
+      allow read, write: if true;
+    }
+    
+    match /eventReservations/{reservationId} {
+      allow read, write: if true;
+    }
+  }
+}
